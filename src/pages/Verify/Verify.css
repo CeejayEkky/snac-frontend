@@ -1,0 +1,20 @@
+.verify{
+    min-height: 60vh;
+    display: grid;
+}
+
+.verify .loader{
+    width: 100px;
+    height: 100px;
+    place-self: center;
+    border: 7px solid #bdbdbd;
+    border-top-color: dodgerblue;
+    border-radius: 50%;
+    animation: load 1s infinite;
+}
+
+@keyframes load {
+    100%{
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,145 @@
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0px;
+}
+
+.nav .logo{
+    width: 270px;
+}
+
+.n-menu{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    color: #49557e;
+    font-size: 18px;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav button{
+    background: transparent;
+    font-size: 16px;
+    color: #49557e;
+    border: 1px solid blue;
+    border-radius: 50px;
+    padding: 10px 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav button:hover{
+    background-color: #f2f2ff;
+}
+
+.nav .active{
+    border-bottom: 2px solid #49557e;
+    padding-bottom: 2px;
+}
+
+.nav li{
+    cursor: pointer;
+}
+
+.nsearch{
+    position: relative;
+}
+
+.nsearch .dot{
+    position: absolute;
+    min-width: 8px;
+    min-height: 8px;
+    background-color: blue;
+    border-radius: 5px;
+    top: -6px;
+    left: -6px;
+}
+
+.n-prof{
+    position: relative;
+}
+
+.n-profdown{
+    position: absolute;
+    display: none;
+    right: 0;
+    z-index: 1;
+}
+
+.n-prof:hover .n-profdown{
+    display: flex;
+    flex-direction: column;
+    background-color: #efefff;
+    gap: 10px;
+    border-radius: 4.3px;
+    border: 1px solid dodgerblue;
+    outline: 2px solid white;
+    list-style: none;
+    padding: 12px 25px;
+}
+
+.sout{
+    text-wrap: nowrap;
+}
+
+.n-profdown li{
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.n-profdown li:hover{
+    color: dodgerblue;
+}
+
+@media (max-width:1050px) {
+    .nav .logo{
+        width: 180px;
+    }
+    .n-menu{
+        font-size: 17px;
+        gap: 20px;
+    }
+    .nav-right{
+        gap: 30px;
+    }
+    .nav-right img{
+        width: 22px;
+    }
+    .nav-right button{
+        padding: 8px 25px;
+    }
+}
+
+@media (max-width:900px) {
+    .nav .logo{
+        width: 210px;
+    }
+    .n-menu{
+        font-size: 16px;
+        gap: 15px;
+    }
+    .nav-right{
+        gap: 20px;
+    }
+    .nav-right img{
+        width: 20px;
+    }
+    .nav-right button{
+        padding: 7px 20px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width:750px) {
+    .n-menu{
+        display: none;
+    }
+}
