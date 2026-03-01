@@ -1,10 +1,10 @@
 import { createContext, useEffect, useState } from "react";
-import axios from 'axios'
+import axios from "axios";
 export const MealContext = createContext(null);
 
 const MealContextProvider = (props) => {
   const [caItems, setCaItems] = useState({});
-  const url = "http://localhost:5000";
+  const url = "https://snac-end.onrender.com";
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]);
 
@@ -14,15 +14,23 @@ const MealContextProvider = (props) => {
     } else {
       setCaItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     }
-    if(token){
-      await axios.post(url+"/api/cart/add", {itemId}, {headers: {token}})
+    if (token) {
+      await axios.post(
+        url + "/api/cart/add",
+        { itemId },
+        { headers: { token } },
+      );
     }
   };
 
   const delFromCart = async (itemId) => {
     setCaItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
-    if(token){
-      await axios.post(url+"/api/cart/delete", {itemId}, {headers: {token}})
+    if (token) {
+      await axios.post(
+        url + "/api/cart/delete",
+        { itemId },
+        { headers: { token } },
+      );
     }
   };
 
@@ -43,16 +51,20 @@ const MealContextProvider = (props) => {
   };
 
   const loadCartData = async (token) => {
-    const response = await axios.post(url+"/api/cart/fetch", {}, {headers: {token}})
-    setCaItems(response.data.cartData)
-  }
+    const response = await axios.post(
+      url + "/api/cart/fetch",
+      {},
+      { headers: { token } },
+    );
+    setCaItems(response.data.cartData);
+  };
 
   useEffect(() => {
     async function loadAll() {
       await fetchMealList();
       if (localStorage.getItem("token")) {
         setToken(localStorage.getItem("token"));
-        await loadCartData(localStorage.getItem("token"))
+        await loadCartData(localStorage.getItem("token"));
       }
     }
     loadAll();
